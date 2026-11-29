@@ -6214,11 +6214,13 @@ MonoBehaviour:
   animator: {fileID: 0}
   rigidbody2D: {fileID: 0}
   spriteRenderer: {fileID: 0}
-  lives: 10
+  lives: 394
   lives_tmp: {fileID: 1236121307}
   scores_tmp: {fileID: 1009709409}
   bulletObject: {fileID: 9156230594537609779, guid: a437b51fe999b454bb3c8d5c2ed9d19c, type: 3}
+  invincibilityOrb: {fileID: 8975146135296927664, guid: 386f6a82453589445b68c03243fc521b, type: 3}
   isBulletOnScreen: 0
+  lastInvincibilityScore: 0
   scores: 0
 --- !u!95 &1617896123
 Animator:
