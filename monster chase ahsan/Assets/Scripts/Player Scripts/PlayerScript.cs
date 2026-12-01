@@ -126,7 +126,7 @@ public class PlayerScript : MonoBehaviour
     }
     void GenerateInvincibilityOrb()
     {
-        if (scores != 0 && scores % 5 == 0  && scores != lastInvincibilityScore)
+        if (scores != 0 && scores % 5 == 0  && scores != lastInvincibilityScore && isInvincible == false)
         {
             var orb = Instantiate(invincibilityOrb);
             lastInvincibilityScore = scores;
@@ -148,6 +148,7 @@ public class PlayerScript : MonoBehaviour
 
         invincibilityTimerText.text = "0";
         isInvincible = false;
+        lastInvincibilityScore = scores;
 
     }
     void OnCollisionEnter2D(Collision2D collision)
