@@ -24,6 +24,7 @@ public class PlayerScript : MonoBehaviour
     public TMP_Text invincibilityTimerText;
     public GameObject bulletObject;
     public GameObject invincibilityOrb;
+    public GameObject mainCamera;
     public bool isBulletOnScreen;
     public int lastInvincibilityScore = 0;
     public bool isInvincible;
@@ -34,6 +35,7 @@ public class PlayerScript : MonoBehaviour
         isGrounded = true;
         isBulletOnScreen = false;
         isInvincible = false;
+        invincibilityTimerText.SetText("");
         animator = GetComponent<Animator>(); 
         rigidbody2D = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>();
@@ -139,17 +141,25 @@ public class PlayerScript : MonoBehaviour
 
         while (timeRemaining > 0)
         {
-            invincibilityTimerText.text = Mathf.Ceil(timeRemaining).ToString();
+            invincibilityTimerText.text =  "Invincibility:   " + Mathf.Ceil(timeRemaining).ToString();
 
             yield return new WaitForSeconds(1f);
 
             timeRemaining -= 1f;
         }
 
-        invincibilityTimerText.text = "0";
+        invincibilityTimerText.text = "";
         isInvincible = false;
         lastInvincibilityScore = scores;
 
+    }
+    IEnumerator RedFlash()
+    {
+        spriteRenderer.color = new Color(1f, 0.5f, 0.5f, 1f);
+
+        yield return new WaitForSeconds(0.15f);
+
+        spriteRenderer.color = Color.white;
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
@@ -164,6 +174,9 @@ public class PlayerScript : MonoBehaviour
             {
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
+                StartCoroutine(RedFlash());
+                StartCoroutine(mainCamera.GetComponent<Camerascript>().Shake(0.12f, 0.08f));
+
             }
             Destroy(collision.gameObject);
         }
@@ -182,6 +195,8 @@ public class PlayerScript : MonoBehaviour
             {
                 lives--;
                 lives_tmp.SetText("Lives: {0}", lives);
+                StartCoroutine(RedFlash());
+                StartCoroutine(mainCamera.GetComponent<Camerascript>().Shake(0.12f, 0.08f));
             }
             Destroy(other.gameObject);
         }
