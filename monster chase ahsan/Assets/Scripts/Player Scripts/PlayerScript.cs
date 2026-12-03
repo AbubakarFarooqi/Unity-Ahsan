@@ -93,6 +93,7 @@ public class PlayerScript : MonoBehaviour
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && isBulletOnScreen == false)
         {
+            StartCoroutine(YellowFlash());
             if (spriteRenderer.flipX == true)
             {
                var bullet = Instantiate(bulletObject);
@@ -161,6 +162,23 @@ public class PlayerScript : MonoBehaviour
 
         spriteRenderer.color = Color.white;
     }
+
+    IEnumerator YellowFlash()
+    {
+        spriteRenderer.color = new Color(1f, 1f, 0.7f, 1f);
+
+        yield return new WaitForSeconds(0.15f);
+
+        spriteRenderer.color = Color.white;
+    }
+    public Image vignette;
+
+public void ToggleVignette(bool enable)
+{
+    Color color = vignette.color;
+    color.a = enable ? 1f : 0f;
+    vignette.color = color;
+}
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.collider.CompareTag("Ground"))//whether player is touching any object tht has tag ground    
